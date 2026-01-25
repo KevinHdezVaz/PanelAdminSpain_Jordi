@@ -6,6 +6,7 @@
  "license": "MIT",
  "require": {
   "php": "^8.1",
+  "barryvdh/laravel-dompdf": "^2.0",
   "firebase/php-jwt": "*",
   "guzzlehttp/guzzle": "^7.9",
   "kreait/firebase-php": "^7.0",
@@ -13,7 +14,8 @@
   "laravel/sanctum": "^3.3",
   "laravel/socialite": "^5.17",
   "laravel/tinker": "^2.8",
-  "paragonie/sodium_compat": "*"
+  "paragonie/sodium_compat": "*",
+  "stripe/stripe-php": "^19.2"
  },
  "require-dev": {
   "barryvdh/laravel-debugbar": "^3.14",

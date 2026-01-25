@@ -10,17 +10,22 @@ use Illuminate\Support\Str;
 
 class RouteController extends Controller
 {
-    public function index()
-    {
-        $routes = Route::orderBy('created_at', 'desc')->get();
-        return view('admin.routes.index', compact('routes'));
-    }
+public function index()
+{
+    // Cambia .get() por .paginate()
+    $routes = Route::orderBy('created_at', 'desc')->paginate(10);  // ← Aquí está el cambio
 
+    // Opcional: puedes pasar 15, 20, etc. o incluso hacerla configurable
+    // $routes = Route::orderBy('created_at', 'desc')->paginate(15);
+
+    return view('admin.routes.index', compact('routes'));
+}
     public function create()
     {
         return view('admin.routes.create');
     }
 
+ 
     public function store(Request $request)
     {
         $data = $request->validate([
@@ -110,5 +115,15 @@ class RouteController extends Controller
         $route->delete();
 
         return redirect()->route('admin.routes.index')->with('success', 'Ruta eliminada correctamente');
+    }
+
+    public function destroyImage($id)
+    {
+        $route = Route::findOrFail($id);
+        if ($route->image) {
+            Storage::disk('public')->delete($route->image);
+            $route->update(['image' => null]);
+        }
+        return back()->with('success', 'Imagen eliminada correctamente');
     }
 }

@@ -27,7 +27,16 @@ Route::prefix('admin')->name('admin.')->middleware('auth.admin')->group(function
     // Dashboard
     Route::get('/dashboard', [AdminController::class, 'dashboard'])->name('dashboard');
 
+
+    // Exportar reservas a CSV
+Route::get('reservations/export-csv', [ReservationController::class, 'exportCsv'])->name('reservations.export.csv');
+
+// Exportar reservas a PDF (usando una librería como Dompdf o Barryvdh/laravel-dompdf)
+Route::get('reservations/export-pdf', [ReservationController::class, 'exportPdf'])->name('reservations.export.pdf');
+
+
     // === GESTIÓN DE RUTAS CICLISTAS ===
+    Route::get('routes/{id}/destroy-image', [RouteController::class, 'destroyImage'])->name('routes.destroyImage');
     Route::resource('routes', RouteController::class)->names('routes');
 
     // === GESTIÓN DE PAQUETES ===

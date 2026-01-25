@@ -11,7 +11,7 @@ class PackageController extends Controller
 {
     public function index()
     {
-        $packages = Package::orderBy('days', 'asc')->get();
+     $packages = Package::orderBy('days', 'asc')->paginate(10);
         return view('admin.packages.index', compact('packages'));
     }
 
@@ -26,7 +26,7 @@ class PackageController extends Controller
             'name' => 'required|string|max:255',
             'days' => 'required|integer|min:1',
             'nights' => 'required|integer|min:1',
-            'price' => 'required|string|max:100',
+             'price' => 'required|numeric|min:0',
             'description' => 'nullable|string',
             'highlights' => 'required|array|min:1',
             'highlights.*' => 'string',

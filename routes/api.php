@@ -10,3 +10,6 @@ Route::get('/routes', [RouteController::class, 'index']);
 Route::get('/packages', [PackageController::class, 'index']);
 Route::get('/blog-posts', [BlogPostController::class, 'index']);
 Route::post('/reservations', [ReservationController::class, 'store']);
+
+Route::post('/reservations/create-payment', [ReservationController::class, 'createPaymentIntent']);
+
