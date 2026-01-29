@@ -13,14 +13,21 @@ class Package extends Model
         'name',
         'days',
         'nights',
-        'price',
-        'description',
-        'highlights', // será JSON
+        'base_price',
+        'extra_day_price',
+ 
+        'brief_description',
+        'highlights',
         'image',
         'pdf',
+        'bike_basic_pdf',
+        'bike_premium_pdf',
+        'helmet_pdf',
+        'is_popular',
     ];
 
     protected $casts = [
         'highlights' => 'array',
+        'is_popular' => 'boolean',
     ];
 }

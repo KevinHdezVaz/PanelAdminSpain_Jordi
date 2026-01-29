@@ -13,3 +13,4 @@ Route::post('/reservations', [ReservationController::class, 'store']);
 
 Route::post('/reservations/create-payment', [ReservationController::class, 'createPaymentIntent']);
 
+ Route::get('/routes/{id}', [RouteController::class, 'show']);

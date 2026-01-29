@@ -11,7 +11,7 @@ class PackageController extends Controller
 {
     public function index()
     {
-     $packages = Package::orderBy('days', 'asc')->paginate(10);
+        $packages = Package::orderBy('days', 'asc')->paginate(10);
         return view('admin.packages.index', compact('packages'));
     }
 
@@ -23,17 +23,27 @@ class PackageController extends Controller
     public function store(Request $request)
     {
         $data = $request->validate([
-            'name' => 'required|string|max:255',
-            'days' => 'required|integer|min:1',
-            'nights' => 'required|integer|min:1',
-             'price' => 'required|numeric|min:0',
-            'description' => 'nullable|string',
-            'highlights' => 'required|array|min:1',
-            'highlights.*' => 'string',
-            'image' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
-            'pdf' => 'nullable|mimes:pdf|max:10000',
+            'name'              => 'required|string|max:255',
+            'days'              => 'required|integer|min:1',
+            'nights'            => 'required|integer|min:0',
+            'base_price'        => 'required|numeric|min:0',
+            'extra_day_price'   => 'nullable|numeric|min:0',
+            'highlights'        => 'required|array|min:1',
+            'highlights.*'      => 'required|string',
+            'description'       => 'nullable|string',
+            'brief_description' => 'nullable|string|max:200',
+            'image'             => 'nullable|image|mimes:jpg,jpeg,png,webp|max:10240',
+            'pdf'               => 'nullable|mimes:pdf|max:10240',
+            'bike_basic_pdf'    => 'nullable|mimes:pdf|max:10240',
+            'bike_premium_pdf'  => 'nullable|mimes:pdf|max:10240',
+            'helmet_pdf'        => 'nullable|mimes:pdf|max:10240',
+            'is_popular'        => 'nullable|boolean',
         ]);
 
+        // Fuerza booleano para is_popular (si el checkbox se envía, true; si no, false)
+        $data['is_popular'] = $request->has('is_popular') ? true : false;
+
+        // Subir archivos
         if ($request->hasFile('image')) {
             $data['image'] = $request->file('image')->store('packages/images', 'public');
         }
@@ -42,9 +52,22 @@ class PackageController extends Controller
             $data['pdf'] = $request->file('pdf')->store('packages/pdfs', 'public');
         }
 
+        if ($request->hasFile('bike_basic_pdf')) {
+            $data['bike_basic_pdf'] = $request->file('bike_basic_pdf')->store('packages/pdfs', 'public');
+        }
+
+        if ($request->hasFile('bike_premium_pdf')) {
+            $data['bike_premium_pdf'] = $request->file('bike_premium_pdf')->store('packages/pdfs', 'public');
+        }
+
+        if ($request->hasFile('helmet_pdf')) {
+            $data['helmet_pdf'] = $request->file('helmet_pdf')->store('packages/pdfs', 'public');
+        }
+
         Package::create($data);
 
-        return redirect()->route('admin.packages.index')->with('success', 'Paquete creado correctamente');
+        return redirect()->route('admin.packages.index')
+            ->with('success', 'Paquete creado correctamente.');
     }
 
     public function edit($id)
@@ -58,17 +81,27 @@ class PackageController extends Controller
         $package = Package::findOrFail($id);
 
         $data = $request->validate([
-            'name' => 'required|string|max:255',
-            'days' => 'required|integer|min:1',
-            'nights' => 'required|integer|min:1',
-            'price' => 'required|string|max:100',
-            'description' => 'nullable|string',
-            'highlights' => 'required|array|min:1',
-            'highlights.*' => 'string',
-            'image' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
-            'pdf' => 'nullable|mimes:pdf|max:10000',
+            'name'              => 'required|string|max:255',
+            'days'              => 'required|integer|min:1',
+            'nights'            => 'required|integer|min:0',
+            'base_price'        => 'required|numeric|min:0',
+            'extra_day_price'   => 'nullable|numeric|min:0',
+            'highlights'        => 'required|array|min:1',
+            'highlights.*'      => 'required|string',
+            'description'       => 'nullable|string',
+            'brief_description' => 'nullable|string|max:200',
+            'image'             => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
+            'pdf'               => 'nullable|mimes:pdf|max:10240',
+            'bike_basic_pdf'    => 'nullable|mimes:pdf|max:5120',
+            'bike_premium_pdf'  => 'nullable|mimes:pdf|max:5120',
+            'helmet_pdf'        => 'nullable|mimes:pdf|max:5120',
+            'is_popular'        => 'nullable|boolean',
         ]);
 
+        // Fuerza booleano para is_popular
+        $data['is_popular'] = $request->has('is_popular') ? true : false;
+
+        // Manejo de archivos nuevos (borrar antiguos si hay reemplazo)
         if ($request->hasFile('image')) {
             if ($package->image) {
                 Storage::disk('public')->delete($package->image);
@@ -83,9 +116,31 @@ class PackageController extends Controller
             $data['pdf'] = $request->file('pdf')->store('packages/pdfs', 'public');
         }
 
+        if ($request->hasFile('bike_basic_pdf')) {
+            if ($package->bike_basic_pdf) {
+                Storage::disk('public')->delete($package->bike_basic_pdf);
+            }
+            $data['bike_basic_pdf'] = $request->file('bike_basic_pdf')->store('packages/pdfs', 'public');
+        }
+
+        if ($request->hasFile('bike_premium_pdf')) {
+            if ($package->bike_premium_pdf) {
+                Storage::disk('public')->delete($package->bike_premium_pdf);
+            }
+            $data['bike_premium_pdf'] = $request->file('bike_premium_pdf')->store('packages/pdfs', 'public');
+        }
+
+        if ($request->hasFile('helmet_pdf')) {
+            if ($package->helmet_pdf) {
+                Storage::disk('public')->delete($package->helmet_pdf);
+            }
+            $data['helmet_pdf'] = $request->file('helmet_pdf')->store('packages/pdfs', 'public');
+        }
+
         $package->update($data);
 
-        return redirect()->route('admin.packages.index')->with('success', 'Paquete actualizado correctamente');
+        return redirect()->route('admin.packages.index')
+            ->with('success', 'Paquete actualizado correctamente.');
     }
 
     public function destroy($id)
@@ -94,9 +149,13 @@ class PackageController extends Controller
 
         if ($package->image) Storage::disk('public')->delete($package->image);
         if ($package->pdf) Storage::disk('public')->delete($package->pdf);
+        if ($package->bike_basic_pdf) Storage::disk('public')->delete($package->bike_basic_pdf);
+        if ($package->bike_premium_pdf) Storage::disk('public')->delete($package->bike_premium_pdf);
+        if ($package->helmet_pdf) Storage::disk('public')->delete($package->helmet_pdf);
 
         $package->delete();
 
-        return redirect()->route('admin.packages.index')->with('success', 'Paquete eliminado correctamente');
+        return redirect()->route('admin.packages.index')
+            ->with('success', 'Paquete eliminado correctamente.');
     }
 }

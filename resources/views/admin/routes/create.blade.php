@@ -1,157 +1,211 @@
 @extends('layouts.app')
 
 @section('content')
-<div class="container-fluid py-5" style="background: linear-gradient(180deg, #f8f5f2 0%, #f0e9e1 100%); min-height: 100vh;">
+<div class="container-fluid py-5 py-lg-6" style="background: linear-gradient(180deg, #f8f5f2 0%, #f0e9e1 100%); min-height: 100vh;">
     <div class="row justify-content-center">
-        <div class="col-12 col-xl-10">
+        <div class="col-12 col-xl-11 col-xxl-10">
 
-            <!-- Card principal premium -->
-            <div class="card border-0 shadow-xl rounded-4 overflow-hidden" 
-                 style="background: white; border-radius: 24px; box-shadow: 0 20px 60px rgba(139,111,71,0.12);">
+            <div class="card border-0 shadow-xl rounded-4 overflow-hidden" style="background: white; border-radius: 28px; box-shadow: 0 25px 70px rgba(139,111,71,0.10);">
 
-                <!-- Header -->
-                <div class="card-header bg-gradient border-0 py-5 px-5">
-                    <h4 class="mb-1 fw-bold text-dark" style="font-size: 1.9rem; letter-spacing: -0.5px;">
+                <div class="card-header bg-gradient border-0 py-6 px-5 px-lg-6">
+                    <h4 class="mb-2 fw-bold text-dark" style="font-size: 2.1rem; letter-spacing: -0.6px;">
                         Crear Nueva Ruta Ciclista
                     </h4>
-                    <p class="text-muted mb-0" style="font-size: 1rem;">
+                    <p class="text-muted mb-0 fs-5 fw-light">
                         Completa los detalles para añadir una ruta gravel premium al panel
                     </p>
                 </div>
 
-                <div class="card-body p-5 p-lg-5">
-                    <!-- Errores -->
+                <div class="card-body p-5 p-lg-6 pt-lg-5">
+
                     @if ($errors->any())
-                        <div class="alert alert-danger border-0 rounded-3 mb-5 d-flex align-items-center" role="alert"
-                             style="background: rgba(220,53,69,0.08); color: #dc3545;">
-                            <i class="fas fa-exclamation-triangle fa-lg me-3"></i>
-                            <div>
-                                <strong>¡Atención!</strong> Hay errores en el formulario:
-                                <ul class="mb-0 mt-2">
-                                    @foreach ($errors->all() as $error)
-                                        <li>{{ $error }}</li>
-                                    @endforeach
-                                </ul>
-                            </div>
+                    <div class="alert alert-danger border-0 rounded-3 mb-6 d-flex align-items-center" role="alert" style="background: rgba(220,53,69,0.08); color: #dc3545;">
+                        <i class="fas fa-exclamation-triangle fa-2x me-4"></i>
+                        <div>
+                            <strong class="fs-5">¡Atención!</strong> Hay errores en el formulario:
+                            <ul class="mb-0 mt-2">
+                                @foreach ($errors->all() as $error)
+                                <li>{{ $error }}</li>
+                                @endforeach
+                            </ul>
                         </div>
+                    </div>
                     @endif
 
                     <form method="POST" action="{{ route('admin.routes.store') }}" enctype="multipart/form-data">
                         @csrf
 
-                        <div class="row g-4">
-                            <!-- Nombre y Slug -->
+                        <div class="row g-4 g-lg-5">
+
+                            <div class="col-12">
+                                <h5 class="fw-bold text-dark mb-4 pb-3 border-bottom border-2 border-earth-beige">
+                                    Datos básicos de la ruta
+                                </h5>
+                            </div>
+
                             <div class="col-md-6">
                                 <label class="form-label fw-semibold text-dark">Nombre de la ruta *</label>
-                                <input type="text" name="name" class="form-control form-control-lg rounded-3"
-                                       value="{{ old('name') }}" required placeholder="Ej: Ruta Viñedos del Empordà"
-                                       style="border: 1px solid #d8d2c9; transition: all 0.3s;"
-                                       onfocus="this.style.borderColor='#8B6F47'; this.style.boxShadow='0 0 0 0.25rem rgba(139,111,71,0.15)'"
-                                       onblur="this.style.borderColor='#d8d2c9'; this.style.boxShadow='none'">
+                                <input type="text" name="name" class="form-control form-control-lg rounded-3 py-3" value="{{ old('name') }}" required placeholder="Ej: Ruta Viñedos del Empordà" style="border: 1px solid #d8d2c9; transition: all 0.3s;" onfocus="this.style.borderColor='#8B6F47'; this.style.boxShadow='0 0 0 0.25rem rgba(139,111,71,0.15)'" onblur="this.style.borderColor='#d8d2c9'; this.style.boxShadow='none'">
                             </div>
+
                             <div class="col-md-6">
-                                <label class="form-label fw-semibold text-dark">Slug (URL amigable) *</label>
-                                <input type="text" name="slug" class="form-control form-control-lg rounded-3"
-                                       value="{{ old('slug') }}" required placeholder="Ej: ruta-vinedos-emporda"
-                                       style="border: 1px solid #d8d2c9; transition: all 0.3s;"
-                                       onfocus="this.style.borderColor='#8B6F47'; this.style.boxShadow='0 0 0 0.25rem rgba(139,111,71,0.15)'"
-                                       onblur="this.style.borderColor='#d8d2c9'; this.style.boxShadow='none'">
-                                <small class="text-muted mt-1 d-block">Se genera automáticamente desde el nombre si lo dejas vacío</small>
+                                <label class="form-label fw-semibold text-dark">Slug (URL amigable)</label>
+                                <input type="text" name="slug" class="form-control form-control-lg rounded-3 py-3" value="{{ old('slug') }}" placeholder="Ej: ruta-vinedos-emporda (opcional)" style="border: 1px solid #d8d2c9; transition: all 0.3s;" onfocus="this.style.borderColor='#8B6F47'; this.style.boxShadow='0 0 0 0.25rem rgba(139,111,71,0.15)'" onblur="this.style.borderColor='#d8d2c9'; this.style.boxShadow='none'">
+                                <small class="text-muted mt-2 d-block">Se genera automáticamente desde el nombre si lo dejas vacío</small>
                             </div>
 
-                            <!-- Métricas -->
-                            <div class="col-md-4">
-                                <label class="form-label fw-semibold text-dark">Distancia (km)</label>
-                                <input type="text" name="distance" class="form-control form-control-lg rounded-3"
-                                       value="{{ old('distance') }}" placeholder="Ej: 68 km"
-                                       style="border: 1px solid #d8d2c9; transition: all 0.3s;"
-                                       onfocus="this.style.borderColor='#8B6F47'; this.style.boxShadow='0 0 0 0.25rem rgba(139,111,71,0.15)'"
-                                       onblur="this.style.borderColor='#d8d2c9'; this.style.boxShadow='none'">
-                            </div>
-                            <div class="col-md-4">
-                                <label class="form-label fw-semibold text-dark">Desnivel (m)</label>
-                                <input type="text" name="elevation" class="form-control form-control-lg rounded-3"
-                                       value="{{ old('elevation') }}" placeholder="Ej: +1.450 m"
-                                       style="border: 1px solid #d8d2c9; transition: all 0.3s;"
-                                       onfocus="this.style.borderColor='#8B6F47'; this.style.boxShadow='0 0 0 0.25rem rgba(139,111,71,0.15)'"
-                                       onblur="this.style.borderColor='#d8d2c9'; this.style.boxShadow='none'">
-                            </div>
-                            <div class="col-md-4">
-                                <label class="form-label fw-semibold text-dark">Duración aproximada</label>
-                                <input type="text" name="duration" class="form-control form-control-lg rounded-3"
-                                       value="{{ old('duration') }}" placeholder="Ej: 6-8 horas"
-                                       style="border: 1px solid #d8d2c9; transition: all 0.3s;"
-                                       onfocus="this.style.borderColor='#8B6F47'; this.style.boxShadow='0 0 0 0.25rem rgba(139,111,71,0.15)'"
-                                       onblur="this.style.borderColor='#d8d2c9'; this.style.boxShadow='none'">
-                            </div>
-
-                            <!-- Dificultad + Links -->
-                            <div class="col-md-4">
-                                <label class="form-label fw-semibold text-dark">Dificultad *</label>
-                                <select name="difficulty" class="form-select form-select-lg rounded-3" required
-                                        style="border: 1px solid #d8d2c9; transition: all 0.3s;"
-                                        onfocus="this.style.borderColor='#8B6F47'; this.style.boxShadow='0 0 0 0.25rem rgba(139,111,71,0.15)'"
-                                        onblur="this.style.borderColor='#d8d2c9'; this.style.boxShadow='none'">
-                                    <option value="Fácil" {{ old('difficulty') == 'Fácil' ? 'selected' : '' }}>Fácil</option>
-                                    <option value="Media" {{ old('difficulty') == 'Media' ? 'selected' : '' }}>Media</option>
-                                    <option value="Difícil" {{ old('difficulty') == 'Difícil' ? 'selected' : '' }}>Difícil</option>
-                                </select>
-                            </div>
-                            <div class="col-md-4">
-                                <label class="form-label fw-semibold text-dark">Link Strava</label>
-                                <input type="url" name="strava_link" class="form-control form-control-lg rounded-3"
-                                       value="{{ old('strava_link') }}" placeholder="https://www.strava.com/routes/..."
-                                       style="border: 1px solid #d8d2c9; transition: all 0.3s;"
-                                       onfocus="this.style.borderColor='#8B6F47'; this.style.boxShadow='0 0 0 0.25rem rgba(139,111,71,0.15)'"
-                                       onblur="this.style.borderColor='#d8d2c9'; this.style.boxShadow='none'">
-                            </div>
-                            <div class="col-md-4">
-                                <label class="form-label fw-semibold text-dark">Link Wikiloc</label>
-                                <input type="url" name="wikiloc_link" class="form-control form-control-lg rounded-3"
-                                       value="{{ old('wikiloc_link') }}" placeholder="https://es.wikiloc.com/rutas/..."
-                                       style="border: 1px solid #d8d2c9; transition: all 0.3s;"
-                                       onfocus="this.style.borderColor='#8B6F47'; this.style.boxShadow='0 0 0 0.25rem rgba(139,111,71,0.15)'"
-                                       onblur="this.style.borderColor='#d8d2c9'; this.style.boxShadow='none'">
-                            </div>
-
-                            <!-- Descripción -->
-                            <div class="col-12">
-                                <label class="form-label fw-semibold text-dark">Descripción detallada</label>
-                                <textarea name="description" class="form-control rounded-3" rows="6"
-                                          placeholder="Describe la ruta: paisajes, puntos de interés, consejos, etc."
-                                          style="border: 1px solid #d8d2c9; transition: all 0.3s; resize: vertical;"
-                                          onfocus="this.style.borderColor='#8B6F47'; this.style.boxShadow='0 0 0 0.25rem rgba(139,111,71,0.15)'"
-                                          onblur="this.style.borderColor='#d8d2c9'; this.style.boxShadow='none'">{{ old('description') }}</textarea>
-                            </div>
-
-                            <!-- Archivos -->
-                            <div class="col-md-6">
-                                <label class="form-label fw-semibold text-dark">Imagen principal</label>
-                                <input type="file" name="image" class="form-control form-control-lg rounded-3" accept="image/*" id="imageInput">
-                                <small class="text-muted mt-1 d-block">JPG, PNG. Máx 2MB. Recomendado 1200×800 px</small>
-                                <div class="mt-3" id="imagePreview" style="display:none;">
-                                    <img id="previewImg" class="img-fluid rounded-3 shadow-sm" style="max-height: 220px; object-fit: cover;">
+                            <div class="col-12 mt-4">
+                                <div class="row g-4">
+                                    <div class="col-md-4">
+                                        <label class="form-label fw-semibold text-dark">Distancia (km)</label>
+                                        <input type="text" name="distance" class="form-control form-control-lg rounded-3 py-3" value="{{ old('distance') }}" placeholder="Ej: 68 km" style="border: 1px solid #d8d2c9; transition: all 0.3s;" onfocus="this.style.borderColor='#8B6F47'; this.style.boxShadow='0 0 0 0.25rem rgba(139,111,71,0.15)'" onblur="this.style.borderColor='#d8d2c9'; this.style.boxShadow='none'">
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label fw-semibold text-dark">Desnivel (m)</label>
+                                        <input type="text" name="elevation" class="form-control form-control-lg rounded-3 py-3" value="{{ old('elevation') }}" placeholder="Ej: 1450 m" style="border: 1px solid #d8d2c9; transition: all 0.3s;" onfocus="this.style.borderColor='#8B6F47'; this.style.boxShadow='0 0 0 0.25rem rgba(139,111,71,0.15)'" onblur="this.style.borderColor='#d8d2c9'; this.style.boxShadow='none'">
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label fw-semibold text-dark">Duración aproximada</label>
+                                        <input type="text" name="duration" class="form-control form-control-lg rounded-3 py-3" value="{{ old('duration') }}" placeholder="Ej: 6-8 horas" style="border: 1px solid #d8d2c9; transition: all 0.3s;" onfocus="this.style.borderColor='#8B6F47'; this.style.boxShadow='0 0 0 0.25rem rgba(139,111,71,0.15)'" onblur="this.style.borderColor='#d8d2c9'; this.style.boxShadow='none'">
+                                    </div>
                                 </div>
                             </div>
 
-                            <div class="col-md-6">
-                                <label class="form-label fw-semibold text-dark">PDF detallado (track o guía)</label>
-                                <input type="file" name="pdf" class="form-control form-control-lg rounded-3" accept=".pdf">
-                                <small class="text-muted mt-1 d-block">Máx 10MB. Track GPX/PDF con mapa, altimetría y POIs</small>
+                            <div class="col-12 mt-4">
+                                <div class="row g-4">
+                                    <div class="col-md-4">
+                                        <label class="form-label fw-semibold text-dark">Dificultad *</label>
+                                        <select name="difficulty" class="form-select form-select-lg rounded-3 py-3" required style="border: 1px solid #d8d2c9; transition: all 0.3s;" onfocus="this.style.borderColor='#8B6F47'; this.style.boxShadow='0 0 0 0.25rem rgba(139,111,71,0.15)'" onblur="this.style.borderColor='#d8d2c9'; this.style.boxShadow='none'">
+                                            <option value="Fácil" {{ old('difficulty') == 'Fácil' ? 'selected' : '' }}>Fácil</option>
+                                            <option value="Media" {{ old('difficulty') == 'Media' ? 'selected' : '' }}>Media</option>
+                                            <option value="Difícil" {{ old('difficulty') == 'Difícil' ? 'selected' : '' }}>Difícil</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label fw-semibold text-dark">Link Strava</label>
+                                        <input type="url" name="strava_link" class="form-control form-control-lg rounded-3 py-3" value="{{ old('strava_link') }}" placeholder="https://www.strava.com/routes/..." style="border: 1px solid #d8d2c9; transition: all 0.3s;" onfocus="this.style.borderColor='#8B6F47'; this.style.boxShadow='0 0 0 0.25rem rgba(139,111,71,0.15)'" onblur="this.style.borderColor='#d8d2c9'; this.style.boxShadow='none'">
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label fw-semibold text-dark">Link Wikiloc</label>
+                                        <input type="url" name="wikiloc_link" class="form-control form-control-lg rounded-3 py-3" value="{{ old('wikiloc_link') }}" placeholder="https://es.wikiloc.com/rutas/..." style="border: 1px solid #d8d2c9; transition: all 0.3s;" onfocus="this.style.borderColor='#8B6F47'; this.style.boxShadow='0 0 0 0.25rem rgba(139,111,71,0.15)'" onblur="this.style.borderColor='#d8d2c9'; this.style.boxShadow='none'">
+                                    </div>
+                                </div>
                             </div>
-                        </div>
 
-                        <!-- Botones -->
-                        <div class="mt-5 d-flex gap-3 justify-content-end">
-                            <a href="{{ route('admin.routes.index') }}" 
-                               class="btn btn-lg btn-outline-secondary rounded-pill px-5 fw-medium">
-                                Cancelar
-                            </a>
-                            <button type="submit" 
-                                    class="btn btn-lg fw-bold text-white rounded-pill px-5 shadow-sm hover-lift"
-                                    style="background: linear-gradient(135deg, #8B6F47 0%, #A68A64 100%); transition: all 0.3s ease;">
-                                <i class="fas fa-save me-2"></i> Guardar Ruta
-                            </button>
+                            <div class="col-12 mt-5">
+                                <label class="form-label fw-semibold text-dark fs-5">Descripción detallada</label>
+                                <textarea name="description" class="form-control rounded-3 py-3" rows="8" placeholder="Describe la ruta: paisajes, puntos de interés, sensaciones al pedalear, recomendaciones, historia del lugar..." style="border: 1px solid #d8d2c9; transition: all 0.3s; resize: vertical;" onfocus="this.style.borderColor='#8B6F47'; this.style.boxShadow='0 0 0 0.25rem rgba(139,111,71,0.15)'" onblur="this.style.borderColor='#d8d2c9'; this.style.boxShadow='none'">{{ old('description') }}</textarea>
+                            </div>
+
+                            <div class="col-12 mt-6 pt-5">
+                                <h5 class="fw-bold text-dark mb-4 pb-3 border-bottom border-2 border-earth-beige">
+                                    Contenido visible en la página web  
+                                </h5>
+                            </div>
+
+                            <div class="col-12 mb-6">
+                                <label class="form-label fw-semibold text-dark fs-5">Frase atractiva debajo del título principal</label>
+                                <input type="text" name="tagline" class="form-control form-control-lg rounded-3 py-3" value="{{ old('tagline') }}" placeholder="Ej: Una experiencia única en gravel por el corazón del Empordà">
+                                <small class="text-muted mt-2 d-block">Aparece grande y visible en la parte superior de la página</small>
+                            </div>
+
+                            <div class="col-12 mb-6">
+                                <div class="d-flex justify-content-between align-items-center mb-4">
+                                    <label class="form-label fw-bold text-dark fs-5 m-0">Puntos destacados de la ruta</label>
+                                    <button type="button" class="btn btn-outline-earth-brown btn-lg px-4" data-bs-toggle="modal" data-bs-target="#highlightModal">
+                                        + Añadir punto destacado
+                                    </button>
+                                </div>
+                                <div id="highlights-preview" class="row g-4"></div>
+                                <input type="hidden" name="highlights_json" id="highlights_json">
+                            </div>
+
+                            <div class="col-12 mb-6">
+                                <div class="d-flex justify-content-between align-items-center mb-4">
+                                    <label class="form-label fw-bold text-dark fs-5 m-0">Consejos útiles</label>
+                                    <button type="button" class="btn btn-outline-earth-brown btn-lg px-4" data-bs-toggle="modal" data-bs-target="#tipModal">
+                                        + Añadir consejo
+                                    </button>
+                                </div>
+                                <div id="tips-preview" class="row g-4"></div>
+                                <input type="hidden" name="tips_json" id="tips_json">
+                            </div>
+
+                            <div class="col-12 mb-6">
+                                <label class="form-label fw-semibold text-dark fs-5 mb-3">Información rápida (aparece en tarjetas laterales)</label>
+                                <small class="text-muted d-block mb-4">Rellena solo los que desees mostrar. Todos son opcionales.</small>
+                                <div class="row g-4">
+                                    <div class="col-md-6">
+                                        <label class="form-label small fw-medium">Tipo de ruta</label>
+                                        <input type="text" name="quick_type" class="form-control rounded-3 py-3" value="{{ old('quick_type') }}" placeholder="Ej: Gravel / MTB">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label small fw-medium">Región</label>
+                                        <input type="text" name="quick_region" class="form-control rounded-3 py-3" value="{{ old('quick_region') }}" placeholder="Ej: Empordà, Catalunya">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label small fw-medium">Superficie principal</label>
+                                        <input type="text" name="quick_superficie" class="form-control rounded-3 py-3" value="{{ old('quick_superficie') }}" placeholder="Ej: 70% tierra / 30% asfalto">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label small fw-medium">Época ideal</label>
+                                        <input type="text" name="quick_epoca" class="form-control rounded-3 py-3" value="{{ old('quick_epoca') }}" placeholder="Ej: Primavera - Otoño">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-12 mb-6">
+                                <label class="form-label fw-semibold text-dark fs-5 mb-3">Qué incluye el Pack Completo de descarga</label>
+                                <textarea name="download_pack_features_text" class="form-control rounded-3 py-3" rows="7" placeholder="Escribe uno por línea&#10;Track GPX verificado y listo para Garmin/Strava/Wahoo&#10;Guía PDF con altimetría, mapa y puntos de interés&#10;Recomendaciones de restaurantes y bodegas locales&#10;Sugerencias de alojamiento gravel-friendly">{{ old('download_pack_features_text') }}</textarea>
+                                <small class="text-muted mt-2 d-block">Una característica por línea. Muy fácil de editar después.</small>
+                            </div>
+
+                            <div class="col-12 mt-6 pt-5">
+                                <h5 class="fw-bold text-dark mb-4 pb-3 border-bottom border-2 border-earth-beige">
+                                    Multimedia
+                                </h5>
+                            </div>
+
+                            <div class="row g-4">
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold text-dark">Imagen principal</label>
+                                    <input type="file" name="image" id="imageInput" class="form-control form-control-lg rounded-3 py-3" accept="image/*">
+                                    <small class="text-muted mt-2 d-block">JPG, PNG, WebP. Máx 3MB. Recomendado 1200×800 px o superior</small>
+                                    <div class="mt-4" id="imagePreview" style="display:none;">
+                                        <img id="previewImg" class="img-fluid rounded-3 shadow-sm" style="max-height: 280px; object-fit: cover; width: 100%;">
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold text-dark">PDF detallado (guía o track)</label>
+                                    <input type="file" name="pdf" class="form-control form-control-lg rounded-3 py-3" accept=".pdf">
+                                    <small class="text-muted mt-2 d-block">Máx 10MB. Ideal: guía con altimetría, puntos de interés y recomendaciones</small>
+                                </div>
+                            </div>
+
+                            <div class="col-12 mt-5">
+                                <label class="form-label fw-bold text-dark fs-5 mb-4">Galería de la ruta </label>
+                                <div class="mb-5">
+                                    <label class="form-label fw-semibold text-dark">Añadir imágenes (puedes seleccionar varias)</label>
+                                    <input type="file" name="gallery_images[]" class="form-control form-control-lg rounded-3 py-3" accept="image/*" multiple>
+                                    <small class="text-muted mt-2 d-block">JPG, PNG, WebP. Máx 3MB por imagen. Se mostrarán en orden de subida.</small>
+                                </div>
+                                <div class="mb-5">
+                                    <label class="form-label fw-semibold text-dark">Añadir videos (YouTube, Vimeo, etc.)</label>
+                                    <textarea name="gallery_videos[]" class="form-control rounded-3 py-3" rows="5" placeholder="Pega una URL por línea&#10;https://www.youtube.com/watch?v=xxxxxxxxxxx&#10;https://vimeo.com/xxxxxxxxxx"></textarea>
+                                    <small class="text-muted mt-2 d-block">Una URL por línea. Se generará miniatura automática para YouTube.</small>
+                                </div>
+                            </div>
+
+                            <div class="col-12 mt-6 pt-4 d-flex flex-column flex-md-row gap-4 justify-content-end">
+                                <a href="{{ route('admin.routes.index') }}" class="btn btn-lg btn-outline-secondary rounded-pill px-5 py-3 fw-medium">
+                                    Cancelar
+                                </a>
+                                <button type="submit" class="btn btn-lg fw-bold text-white rounded-pill px-5 py-3 shadow-lg hover-lift" style="background: linear-gradient(135deg, #8B6F47 0%, #A68A64 100%); transition: all 0.35s ease;">
+                                    <i class="fas fa-save me-2"></i> Guardar Ruta
+                                </button>
+                            </div>
+
                         </div>
                     </form>
                 </div>
@@ -160,28 +214,147 @@
     </div>
 </div>
 
-<!-- Previsualización de imagen en vivo -->
+<div class="modal fade" id="highlightModal" tabindex="-1" aria-labelledby="highlightModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content rounded-4">
+            <div class="modal-header py-4 px-5">
+                <h5 class="modal-title fw-bold fs-4" id="highlightModalLabel">Añadir Punto Destacado</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-5">
+                <div class="mb-4">
+                    <label class="form-label">Icono</label>
+                    <select class="form-select form-select-lg" id="highlight-icon">
+                        <option value="✨">✨ General / Destacado</option>
+                        <option value="🏔️">🏔️ Montaña / Vistas</option>
+                        <option value="🍷">🍷 Gastronomía / Vino</option>
+                        <option value="🌊">🌊 Costa / Mar</option>
+                        <option value="🏰">🏰 Patrimonio / Cultura</option>
+                    </select>
+                </div>
+                <div class="mb-4">
+                    <label class="form-label">Título</label>
+                    <input type="text" class="form-control form-control-lg" id="highlight-title" placeholder="Ej: Vistas al mar">
+                </div>
+                <div class="mb-4">
+                    <label class="form-label">Descripción corta</label>
+                    <textarea class="form-control form-control-lg" id="highlight-desc" rows="4" placeholder="Ej: Paisajes impresionantes con viñedos y costa..."></textarea>
+                </div>
+            </div>
+            <div class="modal-footer px-5 py-4">
+                <button type="button" class="btn btn-outline-secondary px-5 py-3" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-earth-brown text-black px-5 py-3" id="save-highlight">Guardar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="tipModal" tabindex="-1" aria-labelledby="tipModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content rounded-4">
+            <div class="modal-header py-4 px-5">
+                <h5 class="modal-title fw-bold fs-4" id="tipModalLabel">Añadir Consejo</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-5">
+                <div class="mb-4">
+                    <label class="form-label">Icono</label>
+                    <select class="form-select form-select-lg" id="tip-icon">
+                        <option value="💡">💡 Consejo general</option>
+                        <option value="✅">✅ Correcto / Recomendado</option>
+                        <option value="⚠️">⚠️ Advertencia</option>
+                        <option value="📱">📱 Navegación / Tecnología</option>
+                        <option value="🌱">🌱 Sostenibilidad / Naturaleza</option>
+                    </select>
+                </div>
+                <div class="mb-4">
+                    <label class="form-label">Título del consejo</label>
+                    <input type="text" class="form-control form-control-lg" id="tip-title" placeholder="Ej: Hidratación">
+                </div>
+                <div class="mb-4">
+                    <label class="form-label">Texto del consejo</label>
+                    <textarea class="form-control form-control-lg" id="tip-content" rows="4" placeholder="Ej: Lleva mínimo 2 litros de agua..."></textarea>
+                </div>
+            </div>
+            <div class="modal-footer px-5 py-4">
+                <button type="button" class="btn btn-outline-secondary px-5 py-3" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-earth-brown text-black px-5 py-3" id="save-tip">Guardar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
 <script>
-    document.getElementById('imageInput').addEventListener('change', function(e) {
-        const file = e.target.files[0];
-        if (file) {
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                const preview = document.getElementById('imagePreview');
-                const img = document.getElementById('previewImg');
-                img.src = e.target.result;
-                preview.style.display = 'block';
-            }
-            reader.readAsDataURL(file);
+let highlights = [];
+let tips = [];
+
+function addPreview(containerId, data, type) {
+    const container = document.getElementById(containerId);
+    const card = document.createElement('div');
+    card.className = 'col-md-6';
+    card.innerHTML = `
+        <div class="card border shadow-sm rounded-3 p-3 mb-3">
+            <div class="d-flex align-items-center mb-2">
+                <span class="fs-3 me-3">${data.icon}</span>
+                <h6 class="m-0">${data.title || data.title}</h6>
+            </div>
+            <p class="small text-muted mb-2">${(data.desc || data.content || '').substring(0, 60)}${(data.desc || data.content || '').length > 60 ? '...' : ''}</p>
+            <button type="button" class="btn btn-sm btn-outline-danger remove-preview" data-index="${data.index}" data-type="${type}">Eliminar</button>
+        </div>
+    `;
+    container.appendChild(card);
+}
+
+document.getElementById('save-highlight').addEventListener('click', () => {
+    const icon = document.getElementById('highlight-icon').value;
+    const title = document.getElementById('highlight-title').value.trim();
+    const desc = document.getElementById('highlight-desc').value.trim();
+    if (title) {
+        const index = highlights.length;
+        highlights.push({ icon, title, desc });
+        addPreview('highlights-preview', { icon, title, desc, index }, 'highlight');
+        document.getElementById('highlights_json').value = JSON.stringify(highlights);
+        bootstrap.Modal.getInstance(document.getElementById('highlightModal')).hide();
+        document.getElementById('highlight-title').value = '';
+        document.getElementById('highlight-desc').value = '';
+    }
+});
+
+document.getElementById('save-tip').addEventListener('click', () => {
+    const icon = document.getElementById('tip-icon').value;
+    const title = document.getElementById('tip-title').value.trim();
+    const content = document.getElementById('tip-content').value.trim();
+    if (title) {
+        const index = tips.length;
+        tips.push({ icon, title, content });
+        addPreview('tips-preview', { icon, title, content, index }, 'tip');
+        document.getElementById('tips_json').value = JSON.stringify(tips);
+        bootstrap.Modal.getInstance(document.getElementById('tipModal')).hide();
+        document.getElementById('tip-title').value = '';
+        document.getElementById('tip-content').value = '';
+    }
+});
+
+document.addEventListener('click', e => {
+    if (e.target.classList.contains('remove-preview')) {
+        const type = e.target.dataset.type;
+        const index = parseInt(e.target.dataset.index);
+        if (type === 'highlight') {
+            highlights.splice(index, 1);
+            document.getElementById('highlights_json').value = JSON.stringify(highlights);
+        } else if (type === 'tip') {
+            tips.splice(index, 1);
+            document.getElementById('tips_json').value = JSON.stringify(tips);
         }
-    });
+        e.target.closest('.col-md-6').remove();
+    }
+});
 </script>
 
-<!-- Estilos hover -->
 <style>
-    .hover-lift:hover {
-        transform: translateY(-6px) scale(1.03);
-        box-shadow: 0 20px 40px rgba(139, 111, 71, 0.25) !important;
-    }
+.hover-lift:hover {
+    transform: translateY(-6px) scale(1.03);
+    box-shadow: 0 20px 40px rgba(139, 111, 71, 0.25) !important;
+}
 </style>
 @endsection
