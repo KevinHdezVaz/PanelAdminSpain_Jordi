@@ -5,16 +5,13 @@
 
     <!-- Chart.js -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
-    <!-- Opcional: AOS para animaciones de entrada (fade-up, etc.) - CDN ligero -->
+    <!-- AOS para animaciones -->
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
 
-    <main class="main-content position-relative max-height-vh-100 h-100 mt-1 overflow-auto" 
+    <main class="main-content position-relative max-height-vh-100 h-100 mt-1 overflow-auto"
           style="background: linear-gradient(180deg, #f8f5f2 0%, #f0e9e1 100%);">
-
         <div class="container-fluid py-5">
-
             <!-- Header con animación -->
             <div class="row mb-5" data-aos="fade-down" data-aos-delay="100">
                 <div class="col-12">
@@ -37,14 +34,53 @@
                 </div>
             </div>
 
-            <!-- Tarjetas de estadísticas - con animación fade-up + hover scale -->
+            <!-- Tarjetas de estadísticas - agregada Historias Pendientes -->
             <div class="row g-4 mb-5">
                 @php
                     $cards = [
-                        ['icon' => 'fa-route', 'color' => '#6B8E23', 'bg' => 'rgba(107,142,35,0.1)', 'label' => 'Rutas Ciclistas', 'value' => $stats['total_routes'], 'route' => 'admin.routes.index'],
-                        ['icon' => 'fa-box-open', 'color' => '#8B6F47', 'bg' => 'rgba(139,111,71,0.1)', 'label' => 'Paquetes', 'value' => $stats['total_packages'], 'route' => 'admin.packages.index'],
-                        ['icon' => 'fa-blog', 'color' => '#3b82f6', 'bg' => 'rgba(59,130,246,0.1)', 'label' => 'Entradas de Blog', 'value' => $stats['total_blog_posts'], 'route' => 'admin.blog.index'],
-                        ['icon' => 'fa-envelope-open-text', 'color' => '#f59e0b', 'bg' => 'rgba(245,158,11,0.1)', 'label' => 'Reservas', 'value' => $stats['total_reservations'], 'pending' => $stats['pending_reservations'], 'route' => 'admin.reservations.index'],
+                        [
+                            'icon' => 'fa-route',
+                            'color' => '#6B8E23',
+                            'bg' => 'rgba(107,142,35,0.1)',
+                            'label' => 'Rutas Ciclistas',
+                            'value' => $stats['total_routes'] ?? 0,
+                            'route' => 'admin.routes.index'
+                        ],
+                        [
+                            'icon' => 'fa-box-open',
+                            'color' => '#8B6F47',
+                            'bg' => 'rgba(139,111,71,0.1)',
+                            'label' => 'Paquetes',
+                            'value' => $stats['total_packages'] ?? 0,
+                            'route' => 'admin.packages.index'
+                        ],
+                        [
+                            'icon' => 'fa-blog',
+                            'color' => '#3b82f6',
+                            'bg' => 'rgba(59,130,246,0.1)',
+                            'label' => 'Entradas de Blog',
+                            'value' => $stats['total_blog_posts'] ?? 0,
+                            'route' => 'admin.blog.index'
+                        ],
+                        [
+                            'icon' => 'fa-envelope-open-text',
+                            'color' => '#f59e0b',
+                            'bg' => 'rgba(245,158,11,0.1)',
+                            'label' => 'Reservas',
+                            'value' => $stats['total_reservations'] ?? 0,
+                            'pending' => $stats['pending_reservations'] ?? 0,
+                            'route' => 'admin.reservations.index'
+                        ],
+                        // Nueva tarjeta: Historias Pendientes
+                        [
+                            'icon' => 'fa-comment-dots',
+                            'color' => '#d97706',
+                            'bg' => 'rgba(217,119,6,0.1)',
+                            'label' => 'Historias Pendientes',
+                            'value' => $stats['pending_stories'] ?? 0,
+                            'pending' => $stats['pending_stories'] ?? 0,
+                            'route' => 'admin.pending-stories.index'
+                        ],
                     ];
                 @endphp
 
@@ -77,7 +113,7 @@
                 @endforeach
             </div>
 
-            <!-- Gráficas con animación de entrada -->
+            <!-- Gráficas -->
             <div class="row g-4 mb-5">
                 <div class="col-lg-6" data-aos="fade-right" data-aos-delay="200">
                     <div class="card border-0 rounded-4 shadow-lg h-100">
@@ -90,7 +126,6 @@
                         </div>
                     </div>
                 </div>
-
                 <div class="col-lg-6" data-aos="fade-left" data-aos-delay="300">
                     <div class="card border-0 rounded-4 shadow-lg h-100">
                         <div class="card-header bg-transparent border-0 pt-5 pb-0 px-5">
@@ -104,7 +139,7 @@
                 </div>
             </div>
 
-            <!-- Accesos Rápidos con hover scale + shadow -->
+            <!-- Accesos Rápidos - agregada Historias Pendientes -->
             <div class="row" data-aos="fade-up" data-aos-delay="400">
                 <div class="col-12 mb-5">
                     <h2 class="fw-bolder text-dark" style="font-size: 2rem;">Accesos Rápidos</h2>
@@ -112,10 +147,47 @@
 
                 @php
                     $quickAccess = [
-                        ['route' => 'admin.routes.index', 'icon' => 'fa-route', 'color' => '#6B8E23', 'bg' => 'rgba(107,142,35,0.1)', 'title' => 'Rutas Ciclistas', 'desc' => $stats['total_routes'] . ' rutas activas'],
-                        ['route' => 'admin.packages.index', 'icon' => 'fa-box-open', 'color' => '#8B6F47', 'bg' => 'rgba(139,111,71,0.1)', 'title' => 'Paquetes', 'desc' => $stats['total_packages'] . ' paquetes disponibles'],
-                        ['route' => 'admin.blog.index', 'icon' => 'fa-blog', 'color' => '#3b82f6', 'bg' => 'rgba(59,130,246,0.1)', 'title' => 'Blog', 'desc' => $stats['total_blog_posts'] . ' entradas publicadas'],
-                        ['route' => 'admin.reservations.index', 'icon' => 'fa-envelope-open-text', 'color' => '#f59e0b', 'bg' => 'rgba(245,158,11,0.1)', 'title' => 'Reservas', 'desc' => $stats['total_reservations'] . ' totales'],
+                        [
+                            'route' => 'admin.routes.index',
+                            'icon' => 'fa-route',
+                            'color' => '#6B8E23',
+                            'bg' => 'rgba(107,142,35,0.1)',
+                            'title' => 'Rutas Ciclistas',
+                            'desc' => ($stats['total_routes'] ?? 0) . ' rutas activas'
+                        ],
+                        [
+                            'route' => 'admin.packages.index',
+                            'icon' => 'fa-box-open',
+                            'color' => '#8B6F47',
+                            'bg' => 'rgba(139,111,71,0.1)',
+                            'title' => 'Paquetes',
+                            'desc' => ($stats['total_packages'] ?? 0) . ' paquetes disponibles'
+                        ],
+                        [
+                            'route' => 'admin.blog.index',
+                            'icon' => 'fa-blog',
+                            'color' => '#3b82f6',
+                            'bg' => 'rgba(59,130,246,0.1)',
+                            'title' => 'Blog',
+                            'desc' => ($stats['total_blog_posts'] ?? 0) . ' entradas publicadas'
+                        ],
+                        [
+                            'route' => 'admin.reservations.index',
+                            'icon' => 'fa-envelope-open-text',
+                            'color' => '#f59e0b',
+                            'bg' => 'rgba(245,158,11,0.1)',
+                            'title' => 'Reservas',
+                            'desc' => ($stats['total_reservations'] ?? 0) . ' totales'
+                        ],
+                        // Nueva: Historias Pendientes
+                        [
+                            'route' => 'admin.pending-stories.index',
+                            'icon' => 'fa-comment-dots',
+                            'color' => '#d97706',
+                            'bg' => 'rgba(217,119,6,0.1)',
+                            'title' => 'Historias Pendientes',
+                            'desc' => ($stats['pending_stories'] ?? 0) . ' por revisar'
+                        ],
                     ];
                 @endphp
 
@@ -148,65 +220,72 @@
         AOS.init({ duration: 800, once: true, easing: 'ease-out' });
     </script>
 
-    <!-- Scripts de Chart.js con animaciones -->
-    <script>
+   
+<!-- Scripts al final -->
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
         // Gráfica Reservas
-        const ctxReservas = document.getElementById('reservasChart').getContext('2d');
-        new Chart(ctxReservas, {
-            type: 'line',
-            data: {
-                labels: ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'],
-                datasets: [{
-                    label: 'Reservas',
-                    data: [12, 19, 25, 38, 45, 60, 72, 85, 68, 55, 40, 30], // ← Tus datos reales aquí
-                    borderColor: '#8B6F47',
-                    backgroundColor: 'rgba(139, 111, 71, 0.25)',
-                    tension: 0.4,
-                    fill: true,
-                    pointBackgroundColor: '#fff',
-                    pointBorderColor: '#8B6F47',
-                    pointBorderWidth: 3,
-                    pointRadius: 5,
-                    pointHoverRadius: 8,
-                }]
-            },
-            options: {
-                responsive: true,
-                animation: { duration: 2000, easing: 'easeOutQuart' },
-                plugins: { legend: { display: false } },
-                scales: {
-                    y: { beginAtZero: true, grid: { color: 'rgba(0,0,0,0.05)' } },
-                    x: { grid: { display: false } }
+        const ctxReservas = document.getElementById('reservasChart')?.getContext('2d');
+        if (ctxReservas) {
+            new Chart(ctxReservas, {
+                type: 'line',
+                data: {
+                    labels: ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'],
+                    datasets: [{
+                        label: 'Reservas',
+                        data: [12, 19, 25, 38, 45, 60, 72, 85, 68, 55, 40, 30],
+                        borderColor: '#8B6F47',
+                        backgroundColor: 'rgba(139, 111, 71, 0.25)',
+                        tension: 0.4,
+                        fill: true,
+                        pointBackgroundColor: '#fff',
+                        pointBorderColor: '#8B6F47',
+                        pointBorderWidth: 3,
+                        pointRadius: 5,
+                        pointHoverRadius: 8,
+                    }]
                 },
-                interaction: { mode: 'index', intersect: false }
-            }
-        });
+                options: {
+                    responsive: true,
+                    animation: { duration: 2000, easing: 'easeOutQuart' },
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        y: { beginAtZero: true, grid: { color: 'rgba(0,0,0,0.05)' } },
+                        x: { grid: { display: false } }
+                    },
+                    interaction: { mode: 'index', intersect: false }
+                }
+            });
+        }
 
         // Gráfica Paquetes
-        const ctxPaquetes = document.getElementById('paquetesChart').getContext('2d');
-        new Chart(ctxPaquetes, {
-            type: 'doughnut',
-            data: {
-                labels: ['3 días', '5 días', '7 días'],
-                datasets: [{
-                    data: [35, 45, 20], // ← Tus datos reales
-                    backgroundColor: ['#6B8E23', '#8B6F47', '#A68A64'],
-                    borderWidth: 0,
-                    hoverOffset: 20,
-                }]
-            },
-            options: {
-                responsive: true,
-                animation: { animateRotate: true, animateScale: true, duration: 1800 },
-                cutout: '70%',
-                plugins: {
-                    legend: { position: 'bottom', labels: { font: { size: 14, weight: '500' } } }
+        const ctxPaquetes = document.getElementById('paquetesChart')?.getContext('2d');
+        if (ctxPaquetes) {
+            new Chart(ctxPaquetes, {
+                type: 'doughnut',
+                data: {
+                    labels: ['3 días', '5 días', '7 días'],
+                    datasets: [{
+                        data: [35, 45, 20],
+                        backgroundColor: ['#6B8E23', '#8B6F47', '#A68A64'],
+                        borderWidth: 0,
+                        hoverOffset: 20,
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    animation: { animateRotate: true, animateScale: true, duration: 1800 },
+                    cutout: '70%',
+                    plugins: {
+                        legend: { position: 'bottom', labels: { font: { size: 14, weight: '500' } } }
+                    }
                 }
-            }
-        });
-    </script>
-
-    <!-- CSS adicional para hover premium (agrega en tu archivo CSS o <style>) -->
+            });
+        }
+    });
+</script>
+ 
+    <!-- Estilos adicionales -->
     <style>
         .hover-lift:hover {
             transform: translateY(-12px) scale(1.03);

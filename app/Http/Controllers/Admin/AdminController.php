@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use App\Models\PendingStory;
 
 class AdminController extends Controller
 {
@@ -23,6 +24,7 @@ class AdminController extends Controller
             'total_blog_posts' => DB::table('blog_posts')->count(),
             'total_reservations' => DB::table('reservations')->count(),
             'pending_reservations' => DB::table('reservations')->where('status', 'pendiente')->count(),
+            'pending_stories' => PendingStory::where('status', 'pending')->count(),
         ];
 
         return view('admin.dashboard', compact('admin', 'stats'));

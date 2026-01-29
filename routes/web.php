@@ -7,6 +7,7 @@ use App\Http\Controllers\Admin\RouteController;
 use App\Http\Controllers\Admin\PackageController;
 use App\Http\Controllers\Admin\BlogPostController;
 use App\Http\Controllers\Admin\ReservationController;
+use App\Http\Controllers\Admin\PendingStoryController; // ← Controlador de historias pendientes
 
 // ===================================================================
 // RUTAS PÚBLICAS DE LOGIN ADMIN
@@ -20,20 +21,15 @@ Route::prefix('admin')->name('admin.')->group(function () {
 // RUTAS PROTEGIDAS PARA ADMINISTRADORES (con middleware auth.admin)
 // ===================================================================
 Route::prefix('admin')->name('admin.')->middleware('auth.admin')->group(function () {
-
     // Redirección raíz → dashboard
     Route::get('/', fn() => redirect()->route('admin.dashboard'));
 
     // Dashboard
     Route::get('/dashboard', [AdminController::class, 'dashboard'])->name('dashboard');
 
-
-    // Exportar reservas a CSV
-Route::get('reservations/export-csv', [ReservationController::class, 'exportCsv'])->name('reservations.export.csv');
-
-// Exportar reservas a PDF (usando una librería como Dompdf o Barryvdh/laravel-dompdf)
-Route::get('reservations/export-pdf', [ReservationController::class, 'exportPdf'])->name('reservations.export.pdf');
-
+    // Exportar reservas
+    Route::get('reservations/export-csv', [ReservationController::class, 'exportCsv'])->name('reservations.export.csv');
+    Route::get('reservations/export-pdf', [ReservationController::class, 'exportPdf'])->name('reservations.export.pdf');
 
     // === GESTIÓN DE RUTAS CICLISTAS ===
     Route::get('routes/{id}/destroy-image', [RouteController::class, 'destroyImage'])->name('routes.destroyImage');
@@ -44,6 +40,18 @@ Route::get('reservations/export-pdf', [ReservationController::class, 'exportPdf'
 
     // === GESTIÓN DE BLOG ===
     Route::resource('blog', BlogPostController::class)->names('blog');
+
+    // === GESTIÓN DE HISTORIAS PENDIENTES ===
+    Route::resource('pending-stories', PendingStoryController::class)
+        ->only(['index', 'show', 'destroy'])
+        ->names('pending-stories');
+
+    // Rutas personalizadas para aprobar y rechazar
+    Route::post('pending-stories/{id}/approve', [PendingStoryController::class, 'approve'])
+        ->name('pending-stories.approve');
+
+    Route::post('pending-stories/{id}/reject', [PendingStoryController::class, 'reject'])
+        ->name('pending-stories.reject');
 
     // === GESTIÓN DE RESERVAS ===
     Route::get('/reservations', [ReservationController::class, 'index'])->name('reservations.index');
